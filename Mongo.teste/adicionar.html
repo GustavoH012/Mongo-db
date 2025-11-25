@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Produto - Sistema de Supermercado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🛒 Supermercado</h1>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link" data-page="produtos">Produtos</a></li>
+                <li><a href="adicionar.html" class="nav-link active" data-page="adicionar">Adicionar Produto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="content">
+            <h2>Adicionar Novo Produto</h2>
+
+            <div id="successMessage" class="success" style="display: none;">
+                <p id="successText"></p>
+            </div>
+
+            <div id="errorMessage" class="error" style="display: none;">
+                <p id="errorText"></p>
+            </div>
+
+            <form id="produtoForm" class="form">
+                <div class="form-group">
+                    <label for="nome">Nome do Produto *</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        name="nome" 
+                        placeholder="Digite o nome do produto"
+                        required
+                    >
+                    <small class="error-text" id="nomeError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="preco">Preço (R$) *</label>
+                    <input 
+                        type="number" 
+                        id="preco" 
+                        name="preco" 
+                        placeholder="Digite o preço"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                    <small class="error-text" id="precoError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidade">Quantidade *</label>
+                    <input 
+                        type="number" 
+                        id="quantidade" 
+                        name="quantidade" 
+                        placeholder="Digite a quantidade"
+                        min="0"
+                        required
+                    >
+                    <small class="error-text" id="quantidadeError"></small>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Adicionar Produto</button>
+                    <button type="reset" class="btn-secondary">Limpar Formulário</button>
+                    <a href="index.html" class="btn-tertiary">Voltar</a>
+                </div>
+            </form>
+
+            <div class="info-box">
+                <h3>ℹ️ Dicas:</h3>
+                <ul>
+                    <li>Preencha todos os campos obrigatoriamente</li>
+                    <li>O preço deve ser um número positivo</li>
+                    <li>A quantidade deve ser um número inteiro positivo</li>
+                    <li>Após adicionar, você será redirecionado para a lista</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('produtoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const preco = parseFloat(document.getElementById('preco').value);
+            const quantidade = parseInt(document.getElementById('quantidade').value);
+
+            // Validação
+            if (!nome || !preco || !quantidade) {
+                showError('Preencha todos os campos obrigatoriamente');
+                return;
+            }
+
+            if (preco <= 0) {
+                showError('O preço deve ser maior que zero');
+                return;
+            }
+
+            if (quantidade < 0) {
+                showError('A quantidade não pode ser negativa');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8080/api/produtos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        nome,
+                        preco,
+                        quantidade
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao adicionar produto');
+                }
+
+                showSuccess(`Produto "${nome}" adicionado com sucesso!`);
+                document.getElementById('produtoForm').reset();
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+
+            } catch (error) {
+                showError('Erro ao conectar com o servidor. Verifique se o back-end está rodando em http://localhost:8080');
+                console.error('Erro:', error);
+            }
+        });
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            document.getElementById('successText').textContent = message;
+            successDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = message;
+            errorDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

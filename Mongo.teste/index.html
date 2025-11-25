@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Supermercado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🛒 Supermercado</h1>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active" data-page="produtos">Produtos</a></li>
+                <li><a href="adicionar.html" class="nav-link" data-page="adicionar">Adicionar Produto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="content">
+            <h2>Lista de Produtos</h2>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar produto...">
+                <button id="searchBtn">Buscar</button>
+                <button id="refreshBtn" class="secondary-btn">Atualizar</button>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <p>Carregando...</p>
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <p id="errorMessage"></p>
+            </div>
+
+            <table id="produtosTable" class="table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Preço (R$)</th>
+                        <th>Quantidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr>
+                        <td colspan="4" class="text-center">Nenhum produto encontrado</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="emptyState" class="empty-state">
+                <p>📦 Nenhum produto disponível no momento</p>
+                <p>Adicione um novo produto para começar</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Confirmar Exclusão</h3>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmBtn" class="btn-danger">Excluir</button>
+                <button id="cancelBtn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
